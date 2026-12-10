@@ -1,0 +1,54 @@
+# Personal folders/files
+#Only... don't ask.
+toml11/ 
+
+# Compilation Folders (CMake / CPack)
+build*/
+out/
+cmake-build-*/
+_CPack_Packages/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Bins, builded libraries and objects
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# Generated packages (Linux, macOS, Windows)
+*.deb
+*.rpm
+*.tar.gz
+*.dmg
+*.pkg
+*.msi
+
+# IDEs & Editors (VS Code)
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

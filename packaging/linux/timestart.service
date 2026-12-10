@@ -1,0 +1,12 @@
+[Unit]
+Description=timestart daemon systemd service
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/bin/timestart-daemon systemd linux
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

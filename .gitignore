@@ -1,6 +1,6 @@
 # Personal folders/files
 #Only... don't ask.
-toml11/ 
+personal_dir/
 
 # Compilation Folders (CMake / CPack)
 build*/

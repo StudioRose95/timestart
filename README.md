@@ -1,93 +1,127 @@
- # timestart
+# timestart
+
 ## Index
- * [Description](#description)
- * [Installation](#installation)
- * [Build from source](#build-from-source)
- * [Use](#use)
- * [License](#license)
- * [Code of conduct](#code-of-conduct)
+
+- [Description](#description)
+- [Installation](#installation)
+- [Build from source](#build-from-source)
+- [Usage](#usage)
+- [License](#license)
+- [Code of conduct](#code-of-conduct)
 
 ## Description
-`timestart` is a lightweight, fast, and simple task scheduler. 
-It uses native system APIs and [*header-only*](https://google.com/search?q=header-only) libraries such as [*toml11*](https://toruniina.github.io/toml11).
+
+`timestart` is a lightweight task scheduler for Linux, macOS, and Windows. It uses native system APIs and the header-only [toml11](https://github.com/ToruNiina/toml11) library.
 
 ## Installation
-`timestart` is as easy to install as it is to use. 
-Simply download the installer for your operating system from [GitHub Releases](https://github.com/StudioRose95/timestart/releases) and run it like any standard application.
-You install the project, and ready. It's have a filosofy *Install and use*.
+
+Download the installer for your operating system from [GitHub Releases](https://github.com/StudioRose95/timestart/releases) and run it using the standard installation procedure for that platform.
 
 ## Build from source
-To build `timestart` from source, you need to follow a series of steps, based on your OS.
 
-### Windows
-First, check if you have VS 2019 or later. In my local compilations I prefer VS 2026, because its have the needed for build this and other projects.
-Install VS if you don't have it installed, check the year, install git if you don't have it installed, open an cmd an run this commands (replace [VS-Initializer] by your dir to VS var initializer, search it in google if you don't know):
-```bash
-"[VS-Initializer]"
-git clone https://github.com/StudioRose95/timestart
-cd timestart
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DPACK=OFF
-cmake --build build
-```
-If you don't have very much resources, run that, but in the first command of cmake, add `-G "Ninja"`, included on VS from 2019 version. Latest, run `postinst-bfs-user.bat` or `postinst-bfs-global.bat`, based on the instalation that you wanna. After that, move the executables to an specific dir, move `packaging/windows/timestart`.init.bat to `C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\`, in that way, is normal that be opened an black window, latest it's closed.
+### Requirements
+
+- CMake 3.20 or later
+- A C++20-compatible compiler
+- Git
+- Internet access during the initial build, so CMake can download `toml11`
 
 ### Linux
-On linux is easy. Only install the required tools, based on your distribution.
-On Debian or based distributions: 
+
+Install the required build tools using your distribution's package manager.
+
+Debian and derivatives:
+
 ```bash
 sudo apt update
-sudo apt install build-essential git cmake 
+sudo apt install build-essential git cmake
 ```
 
-On fedora or based distributions
+Fedora and derivatives:
+
 ```bash
-sudo dnf groupinstall "Development Tools"
-sudo dnf install git cmake
+sudo dnf install gcc-c++ git cmake
 ```
-On Arch or based distributions:
+
+Arch Linux and derivatives:
+
 ```bash
 sudo pacman -S base-devel git cmake
 ```
-Here is more easy, only four commands: 
+
+Clone and build the project:
+
 ```bash
 git clone https://github.com/StudioRose95/timestart.git
 cd timestart
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_ONLY=All
-cmake --build build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_ONLY=All
+cmake --build build --config Release
 ```
-### MacOS
-I don't know the process here... On really, i know:
-First install cmake and xcode. On your terminal:
+
+### macOS
+
+Install Xcode Command Line Tools and CMake:
+
 ```bash
 xcode-select --install
 brew install cmake
 ```
-Latest, the same commands of linux:
+
+Then clone and build the project:
+
 ```bash
 git clone https://github.com/StudioRose95/timestart.git
 cd timestart
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_ONLY=All
-cmake --build build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_ONLY=All
+cmake --build build --config Release
 ```
 
-## Use
-`timestart` "does have an CLI" easy to use. The CLI can join you to the exit of started/waiting for start process, enable by an date and hour, and another things... 
-Here is listed and "explicated" all the commands.
-   
- * `help`: The classic. Shows the help menu and exit. 
- * `list`: Lists the enable process, skip 3 lines, lists the disabled process, and exit.
- * `disable`: Disable an enabled process.
- * `join`: The most complex... for me. Joins your shell to the exit of an "started/waiting for start process".
- Command (replace [p] by the name of the process that you wanna to join):
- ```bash
- timestart join [p]
- ```
- * `enable`: Enables an process staying in `%TIMESTART_PROCESS%/disabled`.
- * `mkproc`: Makes an process at `%TIMESTART_INSTALLATION%/disabled`, with name, description, executable, date, hour...
- 
+### Windows
+
+Install Visual Studio 2019 or later with the **Desktop development with C++** workload and Git. Open a Developer Command Prompt for Visual Studio, then run:
+
+```bat
+git clone https://github.com/StudioRose95/timestart.git
+cd timestart
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_ONLY=All -DPACK=OFF
+cmake --build build --config Release
+```
+
+## Usage
+
+Set `TIMESTART_INSTALLATION` to the directory that contains the `disabled` and `enabled` process folders before using the command-line interface.
+
+Display the built-in help:
+
+```bash
+timestart help
+```
+
+Available commands:
+
+- `timestart mkproc`: Create a disabled process configuration.
+- `timestart enable <name>`: Move a process from `disabled` to `enabled`.
+- `timestart disable <name>`: Move a process from `enabled` to `disabled`.
+- `timestart list`: List process configurations.
+
+For example, create a process by passing options:
+
+```bash
+timestart mkproc --name backup --command "backup-script" --hour 19:00 --date "15/*/*"
+```
+
+Or run `mkproc` without options to enter the process name and command interactively:
+
+```bash
+timestart mkproc
+```
+
+Supported `mkproc` options are `--name`, `--command`, `--user`, `--hour`, `--date`, and `--requires`.
 
 ## License
-The project counts with an GNU GPLv3, that you can [see here](LICENSE).
+
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
 
 ## Code of conduct
-It's very long to write all Code of conduct of timestart here, but you can [see here](Code_of_conduct.md)
+
+See [Code of conduct](Code_of_conduct.md).

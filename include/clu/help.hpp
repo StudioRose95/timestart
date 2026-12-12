@@ -10,7 +10,7 @@ mkproc:
     Create a new process configuration.
     Options:
         -n, --name <name>          Name of the process.
-        -c, --command <command>    Command to execute.
+        -c, --command <command>    Command to execute. If command haves more an argument, is recommended that you envolve command in double commils, how \"cli arg1 arg2 --flag arg3 -f2 arg4\".
         -u, --user <user>          User to run the process as.
         -h, --hour <hour>          Hour to run the process (0-23).
         -d, --date <date>          Date to run the process (YYYY-MM-DD).

@@ -1,6 +1,6 @@
 #include "daemon/windows.hpp"
 
-#include <process.h>
+#include "process.hpp"
 #include <vector>
 
 int runProcess(const Process& process) {

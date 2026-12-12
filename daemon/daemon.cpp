@@ -162,24 +162,23 @@ int loop() {
 
     for (const fs::directory_entry& entry :
          fs::directory_iterator(enabled_directory, error)) {
-        if (error || !entry.is_regular_file(error) || entry.path().extension() != ".toml") {
+        if (error || !entry.is_regular_file(error) || entry.path().extension() != ".timestart") {
             error.clear();
             continue;
         }
 
         try {
             const toml::table task = toml::parse(entry.path().string());
-            const std::string name = string_value(task, "process", "name", entry.path().stem().string());
-            const std::string command = string_value(task, "process", "command");
+            const std::string name = string_value(task, "Metadata", "Name", entry.path().stem().string());
+            const std::string command = string_value(task, "Process", "Exec");
             if (command.empty()) {
                 std::fprintf(stderr, "timestart: task '%s' has no command\n", name.c_str());
                 ++errors;
                 continue;
             }
 
-            const std::string date = string_value(task, "schedule", "date");
-            const std::string time = string_value(task, "schedule", "time");
-            const bool repeat = bool_value(task, "repeat", false);
+            const std::string date = string_value(task, "Process", "Date");
+            const std::string time = string_value(task, "Process", "Time");
             if (!schedule_is_due(date, time)) {
                 continue;
             }
